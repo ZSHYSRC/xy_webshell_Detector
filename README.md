@@ -14,14 +14,12 @@
 
 ## 支持检测的文件类型
 
-1. php,php3,php4,php5,php7,php8,phps,phtml
-2. asp,asa,aspx,ascx,ashx,asmx,axd,soap
-3. jsp,jspx,jspf,java
-4. py,pyw,pl,cgi,cfm,cfml,cfswf,cfc
-5. html,htm,xhtml,jpg,jpeg,gif,png,webp,webpage
-6. inc,ccc,htaccess
+| 文件类型 | 扩展名 |
+| --- | --- |
+| 动态脚本 | `.php` `.php3` `.php4` `.php5` `.php7` `.php8` `.phtml` `.phps` `.inc` `.ccc` `.htaccess` `.asp` `.asa` `.aspx` `.ascx` `.ashx` `.asmx` `.axd` `.soap` `.jsp` `.jspx` `.jspf` `.java` `.py` `.pyw` `.pl` `.cgi` `.cfm` `.cfml` `.cfswf` `.cfc` |
+| 静态页面及图片 | `.html` `.htm` `.xhtml` `.jpg` `.jpeg` `.gif` `.png` `.webp` |
 
-> 提示：HTML 静态页面检测在命令行中对应 `--lang webpage`，随 `--lang all` 默认启用。
+> 提示：静态页面检测在命令行中对应 `--lang webpage`，随 `--lang all` 默认启用。
 
 ## 运行方式
 
@@ -116,7 +114,7 @@ xy-amd64.exe --depth 15 D:\webshell                  :: 最大递归目录深度
 
 ## 声明
 
-本软件著作权归权利人所有（软著登记号：2026SR1088675；软件全称：巡隐WEBSHELL扫描软件）。
+本软件著作权归权利人所有（**软著登记号：2026SR1088675**；**软件全称：巡隐WEBSHELL扫描软件**）。
 
 本软件仅供个人非商业免费使用。未经权利人书面许可，禁止转售、倒卖、二次分发、嵌入其他产品、逆向分析或用于任何商业场景。
 
