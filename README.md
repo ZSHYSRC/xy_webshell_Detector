@@ -17,7 +17,7 @@
 | 文件类型 | 扩展名 |
 | --- | --- |
 | 动态脚本 | `.php` `.php3` `.php4` `.php5` `.php7` `.php8` `.phtml` `.phps` `.inc` `.ccc` `.htaccess` `.asp` `.asa` `.aspx` `.ascx` `.ashx` `.asmx` `.axd` `.soap` `.jsp` `.jspx` `.jspf` `.java` `.py` `.pyw` `.pl` `.cgi` `.cfm` `.cfml` `.cfswf` `.cfc` |
-| 静态页面及图片 | `.html` `.htm` `.xhtml` `.jpg` `.jpeg` `.gif` `.png` `.webp` |
+| 静态文件 | `.html` `.htm` `.xhtml` `.jpg` `.jpeg` `.gif` `.png` `.webp` |
 
 > 提示：静态页面检测在命令行中对应 `--lang webpage`，随 `--lang all` 默认启用。
 
