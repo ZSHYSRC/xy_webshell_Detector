@@ -27,19 +27,7 @@
 2. 单文件程序，无需安装，直接运行。
 3. 本地独立规则，规则库内置，无需联网，离线使用。
 
-## 下载与文件校验
 
-本版本直接发布各平台可执行文件。下载后建议先核对校验值，确认文件完整、未被篡改后再运行。
-
-| 文件 | 平台 / 架构 | 大小 | SHA256 | MD5 |
-| --- | --- | --- | --- | --- |
-| `windows-amd64.exe` | Windows / x86-64 | 23.79 MiB | `56dc4807e1d9810cecd0bb682412568436c3950704d2d20914e72eacad2c7f6c` | `5c820b3729156be486b6f5f3470e9cec` |
-| `linux-amd64` | Linux / x86-64 | 21.47 MiB | `6c05d5d748e9345a61121ac2986e71041eafce73102cad516104c71bed7e8b5f` | `e2adc28acbd98cdf22dab13bececbe68` |
-| `linux-arm64` | Linux / ARM64 | 19.94 MiB | `1c23ebc6e7667c09359fbed7e96fbd82a502b051061fada2ea9f6016941cb828` | `9ec4d34d5babe1e85919e640e5e91a5c` |
-| `darwin-amd64` | macOS / x86-64 | 21.93 MiB | `342f5362f522c4494242b85216629eef4d1619b5aece3d7f8c1a012c338bb0f3` | `7da8e1c9016f97dc33faee82535c81d0` |
-| `darwin-arm64` | macOS / Apple Silicon | 20.27 MiB | `61dbd3080d2733046602ad10091a2adae08b94850aa172c14783d9bc7379c614` | `b0095370c420e7df9adbff17c49bfdc5` |
-
-> **建议以 SHA256 为准**；MD5 仅便于与既有流程或报告中的 MD5 习惯对照，不作为完整性判断依据。校验值不一致的文件请勿运行。
 
 ## 报告输出
 
@@ -133,6 +121,20 @@ windows-amd64.exe --depth 15 D:\webshell              :: 最大递归目录深�
   <br><br>
   <img src="images/linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE3.png" width="700" alt="linux扫描示意图3">
 </p>
+
+## 下载与文件校验
+
+本版本直接发布各平台可执行文件。下载后建议先核对校验值，确认文件完整、未被篡改后再运行。
+
+| 文件 | 平台 / 架构 | 大小 | SHA256 | MD5 |
+| --- | --- | --- | --- | --- |
+| `windows-amd64.exe` | Windows / x86-64 | 23.79 MiB | `56dc4807e1d9810cecd0bb682412568436c3950704d2d20914e72eacad2c7f6c` | `5c820b3729156be486b6f5f3470e9cec` |
+| `linux-amd64` | Linux / x86-64 | 21.47 MiB | `6c05d5d748e9345a61121ac2986e71041eafce73102cad516104c71bed7e8b5f` | `e2adc28acbd98cdf22dab13bececbe68` |
+| `linux-arm64` | Linux / ARM64 | 19.94 MiB | `1c23ebc6e7667c09359fbed7e96fbd82a502b051061fada2ea9f6016941cb828` | `9ec4d34d5babe1e85919e640e5e91a5c` |
+| `darwin-amd64` | macOS / x86-64 | 21.93 MiB | `342f5362f522c4494242b85216629eef4d1619b5aece3d7f8c1a012c338bb0f3` | `7da8e1c9016f97dc33faee82535c81d0` |
+| `darwin-arm64` | macOS / Apple Silicon | 20.27 MiB | `61dbd3080d2733046602ad10091a2adae08b94850aa172c14783d9bc7379c614` | `b0095370c420e7df9adbff17c49bfdc5` |
+
+> **建议以 SHA256 为准**；MD5 仅便于与既有流程或报告中的 MD5 习惯对照，不作为完整性判断依据。校验值不一致的文件请勿运行。
 
 ## 声明
 
