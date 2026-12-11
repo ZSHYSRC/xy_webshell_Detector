@@ -34,12 +34,14 @@
 
 ## 检测性能
 
-**实测样本22509**，其中检出可疑样本22493个（**漏报 6 个，检出率 99.97%**），另有 10 个文件按后缀跳过，**平均速度: 617.4 文件/秒**。
+**测试集构成**：恶意样本取自 GitHub 公开 WebShell 仓库与工具集（AntSword 蚁剑、Behinder 冰蝎、Godzilla 哥斯拉、JSP-WebShells、ysrc、fuzzdb-webshell、web-malware-collection、Backdoor Dev Shells 等），以及自行整理的免杀、AI 生成变种与一句话变形。正常样本取自 WordPress、phpCMS、phpMyAdmin、Smarty、Yii、JSPGen CMS、jShop、Struts 等项目的完整源码，外加 Discuz 报错页、加解密类库、编辑器上传页、探针等易被误判的文件；这些正常样本均经人工复核，其中包含其他检测引擎报出、但确认无害的文件。
+
+**实测样本22509**，跳过 10 个，有效样本 22499 个，检出 22493 个（**漏报 6 个，检出率 99.97%**），**平均速度: 617.4 文件/秒**。
 <p align="center">
   <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E5%8F%AF%E7%96%91%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-可疑样本检测">
 </p>
 
-**实测正常文件110600**，**误报 0 个**，**平均速度: 582.0 文件/秒**。
+**实测正常文件110600**，**本次测试集范围内误报 0 个**，**平均速度: 582.0 文件/秒**。
 <p align="center">
   <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E6%AD%A3%E5%B8%B8%E6%96%87%E4%BB%B6%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-正常文件检测">
 </p>
@@ -139,4 +141,4 @@ windows-amd64.exe --depth 15 D:\webshell              :: 最大递归目录深�
 
 本软件著作权归权利人所有（软著登记号：2026SR1088675；软件全称：巡隐WEBSHELL扫描软件）。
 
-本软件仅供个人非商业免费使用。
+本软件**仅供个人非商业使用**。
