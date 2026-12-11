@@ -79,7 +79,7 @@
 国际惯例，使用前先赋权，例如：
 
 ```bash
-chmod 777 xy-linux-amd64
+chmod +x xy-linux-amd64
 ```
 
 ```bash
