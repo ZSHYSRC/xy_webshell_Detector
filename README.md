@@ -47,12 +47,14 @@
 
 ## 检测性能
 
-实测样本 22,510 个，平均速度 376.2 文件/秒。
-
+**实测样本22509**，其中可疑样本22493个，**平均速度: 617.4 文件/秒**。
 <p align="center">
-  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E5%8F%AF%E7%96%91%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B.png" width="700" alt="可疑样本检测结果">
-  <br><br>
-  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E6%AD%A3%E5%B8%B8%E6%96%87%E4%BB%B6%E6%A3%80%E6%B5%8B.png" width="700" alt="正常文件检测结果">
+  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E5%8F%AF%E7%96%91%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-可疑样本检测">
+</p>
+
+**实测正常文件110600**，**平均速度: 582.0 文件/秒**。
+<p align="center">
+  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E6%AD%A3%E5%B8%B8%E6%96%87%E4%BB%B6%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-正常文件检测">
 </p>
 
 ## 使用方法
