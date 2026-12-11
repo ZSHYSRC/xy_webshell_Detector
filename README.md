@@ -7,7 +7,7 @@
 
 - **多语言覆盖**：PHP、ASP/ASPX、JSP、Python/Perl/ColdFusion 以及 HTML 静态页面。
 - **纯 Go 实现，单文件运行**，支持 Windows、Linux、macOS，适配 amd64/arm64 等主流架构。
-- **规则库内置，无需联网**，可完全离线使用。
+- **规则库内置**，无需联网，可完全离线使用。
 - **自动处理编码混淆与词法混淆**，提升对加密/变形 WebShell 的检出率。
 - 支持白名单规则、低危结果展示、恶意文件 MD5 显示。
 - 输出纯文本（TXT）与 HTML 两种报告，支持无威胁报告。
@@ -23,9 +23,23 @@
 
 ## 运行方式
 
-1. 支持 Windows、Linux、macOS（纯 Go 实现，跨平台，支持 amd64/arm64 等主流架构）。
+1. 支持 Windows、Linux、macOS（纯 Go 实现，跨平台，提供 amd64 与 arm64 版本）。
 2. 单文件程序，无需安装，直接运行。
 3. 本地独立规则，规则库内置，无需联网，离线使用。
+
+## 下载与文件校验
+
+本版本直接发布各平台可执行文件。下载后建议先核对校验值，确认文件完整、未被篡改后再运行。
+
+| 文件 | 平台 / 架构 | 大小 | SHA256 | MD5 |
+| --- | --- | --- | --- | --- |
+| `windows-amd64.exe` | Windows / x86-64 | 23.79 MiB | `56dc4807e1d9810cecd0bb682412568436c3950704d2d20914e72eacad2c7f6c` | `5c820b3729156be486b6f5f3470e9cec` |
+| `linux-amd64` | Linux / x86-64 | 21.47 MiB | `6c05d5d748e9345a61121ac2986e71041eafce73102cad516104c71bed7e8b5f` | `e2adc28acbd98cdf22dab13bececbe68` |
+| `linux-arm64` | Linux / ARM64 | 19.94 MiB | `1c23ebc6e7667c09359fbed7e96fbd82a502b051061fada2ea9f6016941cb828` | `9ec4d34d5babe1e85919e640e5e91a5c` |
+| `darwin-amd64` | macOS / x86-64 | 21.93 MiB | `342f5362f522c4494242b85216629eef4d1619b5aece3d7f8c1a012c338bb0f3` | `7da8e1c9016f97dc33faee82535c81d0` |
+| `darwin-arm64` | macOS / Apple Silicon | 20.27 MiB | `61dbd3080d2733046602ad10091a2adae08b94850aa172c14783d9bc7379c614` | `b0095370c420e7df9adbff17c49bfdc5` |
+
+> **建议以 SHA256 为准**；MD5 仅便于与既有流程或报告中的 MD5 习惯对照，不作为完整性判断依据。校验值不一致的文件请勿运行。
 
 ## 报告输出
 
@@ -33,20 +47,18 @@
 
 ## 检测性能
 
-**实测样本22509**，其中可疑样本22493个，**平均速度: 617.4 文件/秒**。
-<p align="center">
-  <img src="%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E5%8F%AF%E7%96%91%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-可疑样本检测">
-</p>
+实测样本 22,510 个，平均速度 376.2 文件/秒。
 
-**实测正常文件110600**，**平均速度: 582.0 文件/秒**。
 <p align="center">
-  <img src="%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E6%AD%A3%E5%B8%B8%E6%96%87%E4%BB%B6%E6%A3%80%E6%B5%8B.png" width="700" alt="检测性能-正常文件检测">
+  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E5%8F%AF%E7%96%91%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B.png" width="700" alt="可疑样本检测结果">
+  <br><br>
+  <img src="images/%E6%A3%80%E6%B5%8B%E6%80%A7%E8%83%BD-%E6%AD%A3%E5%B8%B8%E6%96%87%E4%BB%B6%E6%A3%80%E6%B5%8B.png" width="700" alt="正常文件检测结果">
 </p>
 
 ## 使用方法
 
 ```bash
-./xy-linux-amd64 [选项] <扫描路径>
+./linux-amd64 [选项] <扫描路径>
 ```
 
 不带扫描路径运行时，程序会进入交互式引导，依次询问扫描路径、是否生成 HTML 报告、输出目录与输出文件名。
@@ -79,49 +91,49 @@
 国际惯例，使用前先赋权，例如：
 
 ```bash
-chmod +x xy-linux-amd64
+chmod +x linux-amd64
 ```
 
 ```bash
-./xy-linux-amd64 /var/www                          # 生成 report.txt、report.html
-./xy-linux-amd64 -v /var/www                       # 生成详细结果的 TXT、HTML 报告
-./xy-linux-amd64 --html --txt --name www /var/www  # 指定输出文件名
-./xy-linux-amd64 --workers 8 /var/www              # 8 个并发扫描
+./linux-amd64 /var/www                              # 生成 report.txt、report.html
+./linux-amd64 -v /var/www                           # 生成详细结果的 TXT、HTML 报告
+./linux-amd64 --html --txt --name www /var/www      # 指定输出文件名
+./linux-amd64 --workers 8 /var/www                  # 8 个并发扫描
 ```
 
 ### Windows 使用示例
 
 ```bat
-xy-amd64.exe D:\webshell                             :: 生成 report.txt、report.html
-xy-amd64.exe -v D:\webshell                          :: 生成详细结果的 report.txt、report.html
-xy-amd64.exe --lang php,asp,jsp D:\webshell          :: 仅启用 PHP、ASP、JSP 检测
-xy-amd64.exe --depth 15 D:\webshell                  :: 最大递归目录深度 15
+windows-amd64.exe D:\webshell                         :: 生成 report.txt、report.html
+windows-amd64.exe -v D:\webshell                      :: 生成详细结果的 report.txt、report.html
+windows-amd64.exe --lang php,asp,jsp D:\webshell      :: 仅启用 PHP、ASP、JSP 检测
+windows-amd64.exe --depth 15 D:\webshell              :: 最大递归目录深度 15
 ```
-
-## linux扫描示意图
-
-<p align="center">
-  <img src="linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE1.png" width="700" alt="linux-虚拟机-扫描示意图1">
-  <br><br>
-  <img src="linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE2.png" width="700" alt="linux-虚拟机-扫描示意图2">
-  <br><br>
-  <img src="linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE3.png" width="700" alt="linux-虚拟机-扫描示意图3">
-</p>
-
----
 
 ## windows扫描示意图
 
 <p align="center">
-  <img src="windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE1.png" width="700" alt="windows-虚拟机-扫描示意图1">
+  <img src="images/windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE1.png" width="700" alt="windows扫描示意图1">
   <br><br>
-  <img src="windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE2.png" width="700" alt="windows-虚拟机-扫描示意图2">
+  <img src="images/windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE2.png" width="700" alt="windows扫描示意图2">
   <br><br>
-  <img src="windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE3.png" width="700" alt="windows-虚拟机-扫描示意图3">
+  <img src="images/windows-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE3.png" width="700" alt="windows扫描示意图3">
+</p>
+
+---
+
+## linux扫描示意图
+
+<p align="center">
+  <img src="images/linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE1.png" width="700" alt="linux扫描示意图1">
+  <br><br>
+  <img src="images/linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE2.png" width="700" alt="linux扫描示意图2">
+  <br><br>
+  <img src="images/linux-%E8%99%9A%E6%8B%9F%E6%9C%BA-%E6%89%AB%E6%8F%8F%E7%A4%BA%E6%84%8F%E5%9B%BE3.png" width="700" alt="linux扫描示意图3">
 </p>
 
 ## 声明
 
-本软件**著作权**归权利人所有（**软著登记号：2026SR1088675**；**软件全称：巡隐WEBSHELL扫描软件**）。
+本软件著作权归权利人所有（软著登记号：2026SR1088675；软件全称：巡隐WEBSHELL扫描软件）。
 
-本软件**仅供个人非商业免费使用**。
+本软件仅供个人非商业免费使用。
